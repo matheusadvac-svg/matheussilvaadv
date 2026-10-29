@@ -8,6 +8,15 @@ window.ORIGEM_PAGINA = "trilha-estagio";
   var NUMERO = "5568999993427";
   var token = ""; try { token = new URLSearchParams(location.search).get("t") || ""; } catch (e) {}
   var CHAVE = "trilha-v3"; // v3: 5 paradas
+  // 29/10/2026: cada passo vai para o robô (POST /selecao/trilha) e aparece no portal da equipe, na página do candidato.
+  // text/plain = sem preflight de CORS; keepalive = chega mesmo se a pessoa fechar a página logo depois.
+  function avisarRobo(b) {
+    if (!token) return;
+    try {
+      b.t = token; b.disp = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || innerWidth < 760 ? "celular" : "computador";
+      fetch(API + "/selecao/trilha", { method: "POST", body: JSON.stringify(b), keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(function () {});
+    } catch (e) {}
+  }
   var VIDEO_TESTE = "assets/video-teste-pratico.mp4"; // vídeo tutorial do teste prático (22/10/2026)
   var VIDEO_CAPA = "assets/video-teste-pratico-capa.jpg";
   var reduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -138,6 +147,7 @@ window.ORIGEM_PAGINA = "trilha-estagio";
   var mi = 0, si = 0, ultimoFoco = null;
   function abrir(i) {
     ultimoFoco = document.activeElement; mi = i; si = 0;
+    avisarRobo({ ev: "parada", i: i });
     player.hidden = false; document.body.style.overflow = "hidden";
     var barras = document.getElementById("pl-barras"); barras.innerHTML = "";
     MOD[i].s.forEach(function () { barras.appendChild(el("span", {}, [el("i")])); });
@@ -155,6 +165,7 @@ window.ORIGEM_PAGINA = "trilha-estagio";
     bVol.disabled = si === 0;
     bSeg.textContent = ultimo ? (innerWidth < 480 ? "Concluir ✓" : "Concluir parada ✓") : "Continuar";
     document.getElementById("pl-pos").textContent = (si + 1) + " de " + m.s.length;
+    avisarRobo({ ev: "tela", i: mi, s: si, n: m.s.length });
     palco.innerHTML = "";
     var c = el("div", { "class": "pl-slide " + (dir > 0 ? "vai" : "vem") });
     if (si === 0) c.appendChild(el("div", { "class": "pl-ic", html: icone(m.ic) }));
@@ -250,6 +261,7 @@ window.ORIGEM_PAGINA = "trilha-estagio";
     var m = MOD[mi];
     if (si < m.s.length - 1) { si++; mostrar(1); return; }
     var antes = nFeitos(); feitos[mi] = true; salvar();
+    avisarRobo({ ev: "concluiu", i: mi });
     fechar();
     try { if (window.gtag) window.gtag("event", "trilha_parada", { parada: mi + 1 }); } catch (e) {}
     if (nFeitos() === MOD.length && antes < MOD.length) { festa(); setTimeout(irQuiz, 900); }
@@ -286,13 +298,16 @@ window.ORIGEM_PAGINA = "trilha-estagio";
   // ---------------------------------------------------------------- fim: pedir o teste (22/10: sem quiz)
   var qz = document.getElementById("qz");
   var info = null, prova = null;
-  function botaoWa(texto, rotulo) { return el("a", { "class": "wa-bt", href: "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto), target: "_blank", rel: "noopener", "data-candidato": "1" }, [rotulo]); }
+  function botaoWa(texto, rotulo) { var a = el("a", { "class": "wa-bt", href: "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texto), target: "_blank", rel: "noopener", "data-candidato": "1" }, [rotulo]); a.addEventListener("click", function () { avisarRobo({ ev: "quero-teste" }); }); return a; }
   function carregar() {
     if (!token) { desenharInicio(); return; }
     fetch(API + "/selecao/quiz?t=" + encodeURIComponent(token), { cache: "no-store" }).then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j }; }); })
       .then(function (x) {
         if (x.st !== 200) { info = { ok: false, invalido: true }; desenharInicio(); return; }
         info = x.j;
+        avisarRobo({ ev: "abriu" });
+        var jaFeitas = Object.keys(feitos).filter(function (k) { return feitos[k]; }).map(Number);
+        if (jaFeitas.length) avisarRobo({ ev: "feitas", feitos: jaFeitas });
         if (info.nome) { document.getElementById("tr-ola").innerHTML = esc(info.nome) + ", sua trilha até o <em>teste prático</em>"; }
         desenharInicio();
       }).catch(function () { info = null; desenharInicio(); });
