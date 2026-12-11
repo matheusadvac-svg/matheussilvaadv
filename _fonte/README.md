@@ -25,6 +25,7 @@ mkdir -p build/site && cp -r live/assets live/CNAME build/site/
 
 ## Regras
 - Pixel da Meta 1374737941406426 e GA4 G-0XJ03T0HMW estão em `tracking.js` (só carregam após "Aceitar" cookies).
+- Google Ads (desde 10/12/2026): `tracking.js` também configura a conta AW-383203253 e dispara a conversão "Botão Whatsapp" (AW-383203253/0IpvCN6PkKsYELXv3LYB) em todo clique de WhatsApp que conta como Lead (candidato a vaga não conta). Usa o mesmo carregador do GA4, então só mede quem aceitou os cookies. Aplicado direto nas páginas já geradas por substituição de texto; os próximos builds já saem com isso.
 - Toda página nova: incluir no `sitemap.xml`, ligar no bloco "Guias rápidos" (Site.dc.html) e no campo `guias` da situação.
 - Compliance OAB (Provimento 205/2021): sem promessa de resultado, sem preços, sem superlativos; julgados só depois do verificador de jurisprudência.
 - Nunca apagar: `CNAME`, `google23c7663a8cb7f4c7.html`.

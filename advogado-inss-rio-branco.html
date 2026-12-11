@@ -318,7 +318,9 @@ details[open] .plus{transform:rotate(45deg)}
   // ===== CONFIGURAÇÃO — preencher com os códigos do escritório =====
   var CFG = {
     META_PIXEL_ID: "1374737941406426",   // ex.: "123456789012345" (Gerenciador de Eventos da Meta)
-    GA_ID: "G-0XJ03T0HMW"            // ex.: "G-XXXXXXXXXX" (Google Analytics 4)
+    GA_ID: "G-0XJ03T0HMW",           // Google Analytics 4
+    ADS_ID: "AW-383203253",          // Google Ads (conta CA - Matheus Silva)
+    ADS_CONV: "AW-383203253/0IpvCN6PkKsYELXv3LYB"   // conversao "Botao Whatsapp" do Google Ads
   };
   // =================================================================
 
@@ -348,6 +350,7 @@ details[open] .plus{transform:rotate(45deg)}
     var nome = a.getAttribute("data-evento") || document.title;
     try { if (window.fbq) window.fbq("track", "Lead", { content_name: nome }); } catch (x) {}
     try { if (window.gtag) window.gtag("event", "generate_lead", { method: "whatsapp", lead_source: [window.ORIGEM_PAGINA, origem].filter(Boolean).join(" · ") || "direto", item_name: nome }); } catch (x) {}
+    try { if (window.gtag && CFG.ADS_CONV) window.gtag("event", "conversion", { send_to: CFG.ADS_CONV }); } catch (x) {}
   }, true);
 
   // 3) Ferramentas de medição — só carregam depois do aceite
@@ -365,6 +368,7 @@ details[open] .plus{transform:rotate(45deg)}
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag("js", new Date());
       window.gtag("config", CFG.GA_ID, { anonymize_ip: true });
+      if (CFG.ADS_ID) window.gtag("config", CFG.ADS_ID);
     }
   }
 
