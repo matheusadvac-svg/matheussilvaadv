@@ -19,6 +19,11 @@ mkdir -p build/site && cp -r live/assets live/CNAME build/site/
 - `anuncios.py` gera as PÁGINAS DE ANÚNCIO (destino dos anúncios da Meta, desde 30/11/2026): página curta, `noindex`, fora do sitemap, sem assistente e sem botão de WhatsApp solto. Tem um mini formulário de toques (uma pergunta por vez); as respostas só montam a mensagem do WhatsApp, nada fica guardado. Existe para acabar com o clique acidental dos anúncios que abriam o WhatsApp direto. Primeira página: `inss-negado.html`. Rodar: `python3 -I _fonte/anuncios.py <pasta do site> <pasta de saída>` e copiar o `.html` para a raiz. A 1ª linha da mensagem ("vim pelo anúncio sobre ...") e a etiqueta `[site · anuncio-<slug> · origem]` identificam a campanha para o robô.
 - Rodar sempre com `python3 -I build/build2.py` e `python3 -I build/campanhas.py`; a saída vai para `build/site/`.
 
+## Logo em 3D (23/12/2026)
+- `assets/logo3d.js` (cerca de 35 KB comprimido, WebGL puro, sem biblioteca) desenha a logo MS em 3D em todo elemento com `data-logo3d`: `placa` (placa preta, topo da página) ou `solta` (só o MS, seção "O escritório"). Sem WebGL aparece a imagem que está dentro do elemento; com "reduzir movimento" fica parada.
+- É gerado: `python3 malha.py logo3d.src.js ../../assets/logo3d.js` dentro de `_fonte/logo3d/` (precisa de `shapely`, `triangle`, `numpy`). O traçado foi conferido sobre `logo-5x.png`. Cores, luz e movimento ficam em `logo3d.src.js`.
+- O `build2.py` põe o script sozinho em qualquer página que tenha `data-logo3d`.
+
 ## Publicar
 - Desde 20/10/2026 o Claude pode publicar direto pelo git (repositório anexado à sessão): `git commit` + `git push` na `main`. O GitHub Pages publica em 1 a 3 minutos.
 - O conhecimento do assistente do site (`site-conhecimento.json`, no repositório guias-clientes) é gerado a partir destes guias: página nova de guia → regerar e publicar lá também.

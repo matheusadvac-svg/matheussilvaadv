@@ -104,6 +104,18 @@ details[open] .plus{transform:rotate(45deg)}
 .wa{transition:transform .2s,background-color .2s}
 .wa:hover{transform:translateY(-2px);background-color:#1FC05C !important}
 .swap{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+/* logo 3D (assets/logo3d.js): sem WebGL fica a imagem de reserva */
+.logo3d{display:block}
+.logo3d-topo{position:absolute;right:-24px;bottom:calc(100% - 1.17em);width:min(200px,31%);aspect-ratio:1;z-index:1}
+.logo3d-topo img{position:absolute;inset:18%;width:64%;height:64%;object-fit:contain;background:#0A0510;padding:7%;border-radius:24%;box-sizing:border-box}
+.logo3d-topo::before{content:"";position:absolute;left:18%;right:14%;bottom:5%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(26,16,10,.30),rgba(26,16,10,0))}
+.logo3d-topo.on img{display:none}
+.logo3d-esc{position:relative;width:100%;max-width:340px}
+.logo3d-esc img{display:block;width:100%;height:auto}
+.logo3d-esc.on{padding-top:min(170px,50%)}
+.logo3d-esc.on img{animation:none;mix-blend-mode:lighten;clip-path:inset(59.5% 0 0 0)}
+.logo3d-esc.on canvas{left:50% !important;top:-14px !important;width:min(300px,92%) !important;height:auto !important;aspect-ratio:1;transform:translateX(-50%)}
+@media (max-width:640px){.logo3d-topo{right:4px;bottom:-28px;width:112px}}
 /* marca-texto (assinatura do site) */
 .grifo{background-image:linear-gradient(104deg,rgba(245,184,46,0) 0,rgba(245,184,46,.55) 2%,rgba(245,184,46,.42) 96%,rgba(245,184,46,0) 100%);background-repeat:no-repeat;background-size:0% 38%;background-position:0 88%;transition:background-size 1s cubic-bezier(.6,0,.2,1);padding:0 .08em;margin:0 -.08em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .grifo.on{background-size:100% 38%}
@@ -193,6 +205,7 @@ details[open] .plus{transform:rotate(45deg)}
       <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: clamp(40px, 5.2vw, 70px); line-height: 1.04; letter-spacing: -1.5px; position: relative">
         <span class="in" style="animation-delay: .2s; display: inline-block">Seu</span> <span class="in" style="animation-delay: .3s; display: inline-block">direito,</span>
         <span class="in" style="animation-delay: .45s; display: block; color: #C8102E">explicado de um <span class="grifo grifo-hero">jeito simples.</span></span>
+        <span class="logo3d logo3d-topo" data-logo3d="placa" aria-hidden="true"><img src="assets/logo-ms.jpg" alt=""></span>
       </h1>
       <p class="in" style="animation-delay: .7s; margin: 0; font-size: 19px; line-height: 1.6; color: #4A443C; max-width: 600px">Trabalhista, INSS e Consumidor. Você conta o que aconteceu pelo WhatsApp e o Dr. Matheus explica o seu caminho, sem juridiquês. Em todo o Acre, e nas causas federais, em todo o Brasil.</p>
       <div class="in" style="animation-delay: 1.05s; display: flex; flex-wrap: wrap; gap: 12px">
@@ -493,7 +506,7 @@ details[open] .plus{transform:rotate(45deg)}
     <div style="flex: 1 1 300px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 16px">
       <div style="background: #0A0510; border-radius: 22px; padding: 28px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
         <svg class="orbitr" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; width: 520px; height: 520px; opacity: .35"><circle cx="200" cy="200" r="180" fill="none" stroke="#C8102E" stroke-width="1" stroke-dasharray="2 12"/><circle cx="200" cy="20" r="5" fill="#C8102E"/></svg>
-        <img class="bob" src="assets/logo-completo.jpg" alt="Logotipo Matheus Silva Advogado" style="width: 100%; max-width: 340px; height: auto; position: relative">
+        <span class="logo3d logo3d-esc" data-logo3d="solta"><img class="bob" src="assets/logo-completo.jpg" alt="Logotipo Matheus Silva Advogado" style="width: 100%; max-width: 340px; height: auto; position: relative"></span>
       </div>
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
         <div style="background: #F5EBD9; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Montserrat, sans-serif; font-size: 22px; color: #C8102E">03</b><span style="font-size: 13px; color: #4A443C">Áreas de atuação</span></div>
@@ -981,5 +994,6 @@ details[open] .plus{transform:rotate(45deg)}
 
 </script>
 <script src="assets/assistente.js" defer></script>
+<script src="assets/logo3d.js" defer></script>
 </body>
 </html>

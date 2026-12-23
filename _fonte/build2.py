@@ -74,7 +74,7 @@ def page(dc, path, title, desc, holes, body_fix=None, extra_js='', assistente=Tr
     head = rd(os.path.join(ROOT, 'head.html'))
     head = head.replace('__TITLE__', title).replace('__DESC__', desc).replace('__PATH__', path).replace('__FONTS__', fonts).replace('__STYLE__', style)
     js = rd(os.path.join(ROOT, 'tracking.js')) + '\n' + extra_js
-    out = head + '<body>\n' + body.strip() + '\n<script>\n' + js + '\n</script>\n' + ('<script src="assets/assistente.js" defer></script>\n' if assistente else '') + '</body>\n</html>\n'
+    out = head + '<body>\n' + body.strip() + '\n<script>\n' + js + '\n</script>\n' + ('<script src="assets/assistente.js" defer></script>\n' if assistente else '') + ('<script src="assets/logo3d.js" defer></script>\n' if 'data-logo3d' in body else '') + '</body>\n</html>\n'
     assert out.count('<div') == out.count('</div>'), (dc, out.count('<div'), out.count('</div>'))
     fn = path or 'index.html'
     out = faq_ld(out)
